@@ -1,0 +1,59 @@
+<div class="navbar fixed-top mb-4">
+  <div class="text text-white">Aadim Canteen</div>
+</div>
+<div class="content-header mt-5">
+  <div class="container-fluid  ">
+    <div class="row mb-2 ">
+      <div class="col-sm-6 ">
+        <h5 class="m-0 text-dark">My Order</h5>
+      </div>
+    </div>
+    <hr />
+  </div>
+</div>
+<section class="content">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-sm-12">
+        <form [formGroup]="orderedItemForm">
+        <table
+            class="table table-striped table-hover text-center table-sm table-bordered app-small app_table">
+            <thead>
+              <tr>
+                <th>S.N.</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total Price</th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr formArrayName="orderedItems" *ngFor="let item of orderedItems.controls; let i = index">
+                    <ng-container [formGroupName]="i">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ item.get('name')?.value }}</td>
+                        <td>{{ item.get('price')?.value }}</td>
+                        <td>
+                            <a (click)="onIncrementDecrementOrderItems(i, 'decrement')" class="incrementor" href="javascript:void(0);"> - </a>
+                            <span class="mx-2">{{ item.get('qty')?.value }}</span>
+                            <a (click)="onIncrementDecrementOrderItems(i, 'increment')" class="decrementor" href="javascript:void(0);"> + </a>
+                        </td>
+                        <td>{{ item.get('totalPrice')?.value }}</td>
+                    </ng-container>
+                </tr>
+                <tr>
+                    <td colspan="4">Final Price : </td>
+                    <td>{{totalAmount}}</td>
+                </tr>
+                
+            </tbody>
+          </table>
+        </form>
+        </div>
+    </div>
+  </div>
+</section>
+<div class="card-footer">
+  <button type="button" class="btn btn-warning float-left" routerLink="/menu">Back</button>
+  <button type="button" class="btn btn-warning float-right"  (click)="onOrderfood(orderedItems.value)">Confirm Order</button>
+</div>

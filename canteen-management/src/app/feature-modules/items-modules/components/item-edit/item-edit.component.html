@@ -1,0 +1,105 @@
+<div class="container">
+  <div class="row">
+    <div class="col-sm-12">
+      <p class="float-start">Edit Item</p>
+    </div>
+  </div>
+  <hr />
+
+  <div class="card">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-sm-12">
+          <form [formGroup]="myForm">
+            <div class="row">
+              <div class="col-sm-4">
+                <div class="form-group">
+                  <label>Food</label>
+                  <input type="text" formControlName="name" name="name" id="name" class="form-control"
+                    placeholder="Item Name" required />
+                  <span *ngIf="
+                      submitted ||
+                      forms['name'].dirty ||
+                      (forms['name'].touched && forms['name'].invalid)
+                    " class="info-msg text-danger">
+                    <small *ngIf="forms['name'].errors && 
+                      forms['name'].errors?.['required']">
+                      *Food name is required !
+                    </small>
+                    <small *ngIf="forms['name'].errors?.['minlength']">
+                      *Food name must have atleast 3 characters !
+                    </small>
+
+                    <small *ngIf="forms['name'].errors?.['maxlength']">
+                      *Food name should not be more than 15 characters !
+                    </small>
+                    <small *ngIf="forms['name'].errors?.['pattern']">
+                     *Food name should contain (A-Z) !
+                    </small>
+                  </span>
+                </div>
+              </div>
+
+              <div class="col-sm-4">
+                <div class="form-group">
+                  <label>Price</label>
+                  <input type="text" formControlName="price" name="price" id="price" class="form-control"
+                    placeholder="Price" required />
+                  <span *ngIf="
+                      submitted ||
+                      forms['price'].dirty ||
+                      (forms['price'].touched && forms['price'].invalid)
+                    " class="info-msg text-danger">
+                    <small *ngIf="forms['price'].errors && 
+                      forms['price'].errors?.['required']">
+                      *Price is required !
+                    </small>
+                    <small *ngIf="forms['price'].errors?.['minlength']">
+                      *Price must have atleast 2 digits !
+                    </small>
+
+                    <small *ngIf="forms['price'].errors?.['maxlength']">
+                      *Price should not have more than 15 characters !
+                    </small>
+                    <small *ngIf="forms['price'].errors?.['pattern']">
+                      Price should contain (0-9) !
+                      </small>
+                  </span>
+                </div>
+              </div>
+
+              <div class="col-sm-4">
+                <div class="form-group">
+                  <label>Status</label>
+                  <select formControlName="status" id="status" class="form-control" required>
+                    <option value="AVAILABLE">AVAILABLE</option>
+                    <option value="COOKED">COOKED</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="form-group">
+                  <label for="file">Image</label>
+                  <input type="file" id="file" class="file-input" accept=".png, .jpg, .jpeg"
+                    (change)="onFileSelected($event.target)" />
+                  <span></span>
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-12">
+                    <button style="border: 4px solid #6E3098; background-color: #afaf3ad8;color:#000;"
+                        class="btn btn-secondary w-10" type="submit" (click)="oneditItem(myForm.value)" >Edit Item</button>
+
+
+                </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+           
+
+  

@@ -1,0 +1,104 @@
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h5 class="m-0 text-dark">Add New Items</h5>
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item">
+            <a href="javascript:void(0);">Home</a>
+          </li>
+          <li class="breadcrumb-item">Items</li>
+          <li class="breadcrumb-item active">Add</li>
+        </ol>
+      </div>
+    </div>
+    <hr />
+  </div>
+</div>
+
+<section class="content">
+  <div class="container-fluid bg-white p-4">
+    <div class="row">
+      <div class="col-sm-12">
+        <form [formGroup]="myForm">
+          <div class="row">
+            <div class="col-sm-4">
+              <div class="form-group">
+                <label>Food</label>
+                <input type="text" formControlName="name" name="name" id="name" class="form-control"
+                  placeholder="Item Name" required />
+                <span *ngIf="
+                    submitted ||
+                    forms['name'].dirty ||
+                    (forms['name'].touched && forms['name'].invalid)
+                  " class="info-msg text-danger">
+                  <small *ngIf="forms['name'].errors && 
+                    forms['name'].errors?.['required']">
+                    *Food name is required !
+                  </small>
+                  <small *ngIf="forms['name'].errors?.['minlength']">
+                    *Food name must have atleast 3 characters !
+                  </small>
+                  <small *ngIf="forms['name'].errors?.['pattern']">
+                   *Food name should contain (A-Z) !
+                  </small>
+                </span>
+              </div>
+            </div>
+
+            <div class="col-sm-4">
+              <div class="form-group">
+                <label>Price</label>
+                <input type="text" formControlName="price" name="price" id="price" class="form-control"
+                  placeholder="Price" required />
+                <span *ngIf="
+                    submitted ||
+                    forms['price'].dirty ||
+                    (forms['price'].touched && forms['price'].invalid)
+                  " class="info-msg text-danger">
+                  <small *ngIf="forms['price'].errors && 
+                    forms['price'].errors?.['required']">
+                    *Price is required !
+                  </small>
+                  <small *ngIf="forms['price'].errors?.['minlength']">
+                    *Price must have atleast 2 digits !
+                  </small>
+                  <small *ngIf="forms['price'].errors?.['pattern']">
+                    Price should contain (0-9) !
+                    </small>
+                </span>
+              </div>
+            </div>
+
+            <div class="col-sm-4">
+              <div class="form-group">
+                <label>Status</label>
+                <select formControlName="status" id="status" class="form-control" required>
+                  <option value="AVAILABLE">AVAILABLE</option>
+                  <option value="COOKED">COOKED</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="form-group">
+                <label for="file">Image</label>
+                <input type="file" id="file" class="file-input" accept=".png, .jpg, .jpeg"
+                  (change)="onFileSelected($event.target)" />
+                <span></span>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-12">
+              <button class="btn btn-outline-primary float-right" (click)="onaddItem(myForm.value)">
+                Add Item
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

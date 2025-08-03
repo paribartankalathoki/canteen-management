@@ -1,0 +1,16 @@
+<div class="row pageable pageable_content">
+  <div class="col-sm-12 col-md-6 page-custom">
+    <p>
+      Showing {{ pageable.number * pageable.size + 1 }} to
+      {{ pageable.number * pageable.size + pageable.numberOfElements }} of
+      {{ pageable.totalElements }} entries
+    </p>
+  </div>
+  <div class="col-sm-12 col-md-6">
+    <pagination-controls
+      (pageBoundsCorrection)="pageChanged($event)"
+      (pageChange)="pageChanged($event)"
+      class="d-flex justify-content-end"
+    ></pagination-controls>
+  </div>
+</div>

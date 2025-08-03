@@ -1,0 +1,28 @@
+<div class="product_logo mx-3">
+  <a [routerLink]="['/home/dashboard']">
+    <img
+      alt="App Logo"
+      class="brand-image"
+      src="assets/img/aadimlogo.png"
+    />
+  </a>
+</div>
+
+<!-- Sidebar -->
+<div class="sidebar">
+
+  <!-- Sidebar Menu -->
+  <nav class="mt-2" style="overflow-y: hidden">
+    <ul
+      class="nav nav-pills nav-sidebar flex-column"
+      data-accordion="false"
+      data-widget="treeview"
+      role="menu"
+    >
+      <app-menu-item
+        *ngFor="let item of menu"
+        [menuItem]="item"
+      ></app-menu-item>
+    </ul>
+  </nav>
+</div>

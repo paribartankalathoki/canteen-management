@@ -1,0 +1,36 @@
+<app-dropdown class="user-menu">
+    <ng-container dropdown-button>
+        <img
+            [src]="'assets/img/default-profile.png'"
+            class="user-image img-circle elevation-2"
+            alt="User Image"
+        />
+    </ng-container>
+    <ng-container dropdown-menu>
+        <li class="user-header app_header text-white">
+            <img
+                [src]="'assets/img/default-profile.png'"
+                class="img-circle elevation-2"
+                alt="User Image"
+            />
+
+            <p>
+                <span>{{ 'kalathoki@paribartan.com' }}</span>
+                <small>
+                    <span>Member since&nbsp;</span>
+                    <span>{{ '2022' }}</span>
+                </small>
+            </p>
+        </li>
+
+        <!-- Menu Footer-->
+        <li class="user-footer text-center">
+            <p>
+              <a href="javascript:void(0);" (click)="gotoProfile()">Profile</a>
+            </p>
+            <p>
+              <a href="javascript:void(0);" (click)="logout()">Sign out</a>
+            </p>
+        </li>
+    </ng-container>
+</app-dropdown>

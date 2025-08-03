@@ -1,0 +1,35 @@
+.img{
+    width: 140px;
+    height: 100px;
+    margin-top: 15px;
+    margin-left: 50px;
+  }
+  
+  .btn {
+    width: 100%;
+    border: 3px solid #6E3098;
+    border-radius: 12px;
+    font-size: 20px;
+    transition: all 0.5s ease-in-out;
+   
+  }
+  .btn:hover{
+    background: #6E3098;
+    color: #fff;
+  }
+  .card{
+    border-radius: 25px;
+    border: 5px solid #F8CC2F;
+    align-items: center;
+}
+.footer{
+    margin: 0;
+    padding: 0;
+    background: #6e3098;
+    width: 100%;
+    height: 60px;
+    position:absolute;
+    bottom: 0px;
+  
+}
+

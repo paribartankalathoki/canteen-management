@@ -1,0 +1,108 @@
+<div class="card card-outline card-primary">
+  <div class="card-header text-center app_header">
+    <img src="assets/img/aadimlogo.png"/>
+    <!--        <a [routerLink]="['/']" class="h1"><b>Attendance</b>Module</a>-->
+  </div>
+  <div class="card-body">
+    <p class="login-box-msg">Sign in to start your session</p>
+
+    <form (ngSubmit)="loginByAuth()" [formGroup]="loginForm">
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="form-group">
+            <label>User Id / Username</label>
+            <div class="input-group">
+              <input
+                class="form-control"
+                formControlName="studentId"
+                placeholder="User Id / Username" required
+                type="text"
+              />
+              <div class="input-group-append">
+                <div class="input-group-text">
+                  <span class="fas fa-envelope"></span>
+                </div>
+              </div>
+            </div>
+            <span *ngIf="submitted ||
+                    (forms['studentId'].invalid && forms['studentId'].dirty) ||
+                    forms['studentId'].touched" class="info-msg text-danger mb-2">
+                  <small
+                    *ngIf="forms['studentId'].errors && forms['studentId'].errors?.['required']"
+                  >
+                    Student Id / Username is required
+                  </small>
+                  <small *ngIf="forms['studentId'].errors?.['minlength']">
+                    Student Id should have at least 2 characters
+                  </small>
+                  <small *ngIf="forms['studentId'].errors?.['maxlength']">
+                    Student Id / Username not allowed max than 8 characters
+                  </small>
+                </span>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-group">
+              <input
+                class="form-control"
+                formControlName="pin"
+                placeholder="Password"
+                required
+                type="password"
+              />
+              <div class="input-group-append">
+                <div class="input-group-text">
+                  <span class="fas fa-lock"></span>
+                </div>
+              </div>
+            </div>
+            <span
+              *ngIf="
+              submitted ||
+              (forms['pin'].invalid && forms['pin'].dirty) ||
+              forms['pin'].touched
+            "
+              class="info-msg text-danger"
+            >
+            <small
+              *ngIf="forms['pin'].errors && forms['pin'].errors?.['required']"
+            >
+              Pin is required
+            </small>
+            <small *ngIf="forms['pin'].errors?.['minlength']">
+              Pin should have atleast 4 characters
+            </small>
+            <small *ngIf="forms['pin'].errors?.['maxlength']">
+              Pin can have atmax 8 characters
+            </small>
+          </span>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-sm-12">
+          <app-button
+            [block]="true"
+            [loading]="isAuthLoading"
+            [type]="'submit'"
+          >
+            Sign In
+          </app-button>
+        </div>
+      </div>
+    </form>
+
+    <div class="row mt-3">
+      <div class="col-sm-12">
+        <p class="mb-2 text-center">
+          I forgot my password ? <a [routerLink]="['/auth/forgot-password']"> Click Here to Reset !</a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <!-- /.login-card-body -->
+</div>

@@ -1,0 +1,24 @@
+<app-user-nav></app-user-nav>
+
+<div class="container d-flex justify-content-center mt-5">
+  <div class="row mt-5 w-100 h-70">
+    <div class="col-sm-3" *ngFor="let items of cardList">
+      <div class="card mx-2" style="border: 2px solid #F8CC2F;
+      border-radius: 12px;">
+        <div class="imagediv w-100 d-flex justify-content-center">
+        <img src="../../../assets/img/samosa.png" class="img card-img-top w-50 pt-2">
+        </div>
+        <div class="card-body">
+          <h5 class="card-text">Name: {{items?.name}}</h5>
+          <h5 class="card-text">Price: Rs. {{items?.price}}</h5>
+          <h5 class="card-text">Status: {{items?.status}}</h5>
+          <button class="btn mt-2 w-100" style="border:3px solid #6E3098;" (click)="addtocart(items,$event)">Order
+          
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-user-footer></app-user-footer>

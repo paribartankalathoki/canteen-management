@@ -1,0 +1,80 @@
+<div class="orderitems-bill">
+  <div class="row d-flex justify-content-center">
+      <div class="col-md-5">
+          <div class="order_details">
+             <div class="w-100 d-flex">
+                <img src="../../../assets/img/logo-sm.jpg"  class="w-25 pt-2" >
+                <div class=" font-weight-bold text-center mt-2">
+                   <span style="font-size: 200%;text-align: center;">Aadim Canteen</span><br>
+                   <span style="font-size: 80%;" ><i class='fas fa-address-card'></i> Chabahil,Chuchepati,kathmandu</span><br>
+                   <span style="font-size: 80%;"><i class='fas fa-phone-square-alt'></i> +977 987456125789,9874561234</span><br>
+                   <span style="font-size: 80%;"><i class='fas fa-mail-bulk'></i> aadimcollegecanteen@gmail.com</span>
+                </div>
+             </div>
+              
+              <hr>
+              <div class="table-responsive p-2">
+                  <table class="table table-borderless">
+                      <tr class="font-weight-bold">Date: &nbsp;<span class="font-weight-normal">{{today | date:'dd-MM-yyyy '}}</span></tr>
+                      <tr class="text-right font-weight-bold">Your Order Id: &nbsp;<span class="font-weight-normal">{{orderId}}</span></tr>
+                      <tr class="font-weight-bold">Time: &nbsp;<span class="font-weight-normal">{{today | date:' hh:mm:ss a'}}</span></tr>
+                  </table>
+              </div>
+              <hr>
+              <div class="products p-2">
+                <form [formGroup]="orderedItemForm">
+                  <table class="table table-borderless">
+                    <thead>
+                        <tr>
+                          <th>Name</th>
+                          <th class="text-center">Quantity</th>
+                          <th colspan="4" class="text-right">Total Price</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                          <tr formArrayName="orderedItems" *ngFor="let item of orderedmenu; let i = index">
+                              <ng-container [formGroupName]="i">
+                                  <td>{{item?.name}}</td>
+                                  <td class="text-center">{{item?.qty}}</td>
+                                  <td colspan="4" class="text-right">{{ item?.totalPrice}}</td>
+                              </ng-container>
+                          </tr>
+                          <tr>
+                              <td colspan="4">
+                                  <hr />
+                              </td>
+                          </tr>
+                          <tr>
+                              <td colspan="2">Final Price : </td>
+                              <td colspan="2" class="text-right">{{totalAmount}}</td>
+                          </tr>
+                          <tr>
+                            <td colspan="4">
+                                <hr />
+                            </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </form>
+              </div>
+              <hr> 
+              <div class="address p-2">
+                  <div class="row">
+                      <div class="col-sm-12">
+                          <p><strong>Terms & Condition</strong></p>
+                          <ol class="service-conditions">
+                              <li>Goods once sold cannot be returned or exchanged.</li>
+                              <li>Any complaint on product,the return is elligible</li>
+                          </ol>
+                      </div>
+                  </div>
+                  <div class="row">
+                      <div class="col-sm-12 mt-3 text-center">
+                        <p class="p-2 font-weight-bold">***<i class="fa fa-thumbs-up"></i>Thank you visit Again<i class="fa fa-thumbs-up"></i>***</p>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
